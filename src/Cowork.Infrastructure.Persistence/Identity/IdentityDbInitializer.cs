@@ -1,14 +1,14 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-
-using CoWork.Core.Domain.Common.Models.Settings;
+﻿using CoWork.Core.Domain.Common.Models.Settings;
 using CoWork.Core.Domain.Identity.Contracts;
 using CoWork.Core.Domain.Identity.Entities.Roles;
 using CoWork.Core.Domain.Identity.Entities.Users;
 using CoWork.Framework.AspNetCore.DependencyInjection;
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace CoWork.Infrastructure.Persistence.Identity;
 
@@ -126,7 +126,9 @@ public class IdentityDbInitializer : IIdentityDbInitializer, IScopedLifetime
             EmailConfirmed = true,
             LockoutEnabled = true,
             SerialNumber = Guid.NewGuid().ToString("N"),
-            IsActive = true
+            IsActive = true,
+            NationalCode = "0111001110",
+            DateOfBirth = new DateTime(1990, 05, 01, 0, 0, 0, DateTimeKind.Utc)
         };
         var adminUserResult = await _applicationUserManager.CreateAsync(adminUser, password);
         if (adminUserResult == IdentityResult.Failed())
