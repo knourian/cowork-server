@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+        <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+        <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+        <PackageReference Include="Microsoft.IdentityModel.Tokens" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Cowork.Core.Domain\CoWork.Core.Domain.csproj" />
+        <ProjectReference Include="..\Cowork.Framework\CoWork.Framework.csproj" />
+        <ProjectReference Include="..\Cowork.Infrastructure.Persistence\CoWork.Infrastructure.Persistence.csproj" />
+    </ItemGroup>
+
+
+</Project>

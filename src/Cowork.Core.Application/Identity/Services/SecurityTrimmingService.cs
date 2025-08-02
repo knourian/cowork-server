@@ -1,0 +1,57 @@
+﻿using System.Security.Claims;
+
+using Microsoft.AspNetCore.Http;
+
+using CoWork.Core.Domain.Identity.Contracts;
+using CoWork.Core.Domain.Identity.Entities.Roles;
+using CoWork.Framework.AspNetCore.Mvc;
+using CoWork.Framework.Web;
+
+namespace CoWork.Core.Application.Identity.Services;
+public class SecurityTrimmingService : ISecurityTrimmingService
+{
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IMvcActionsDiscoveryService _mvcActionsDiscoveryService;
+
+    public SecurityTrimmingService(IHttpContextAccessor httpContextAccessor, IMvcActionsDiscoveryService mvcActionsDiscoveryService)
+    {
+        _httpContextAccessor = httpContextAccessor ?? throw new ArgumentNullException(nameof(httpContextAccessor));
+        _mvcActionsDiscoveryService = mvcActionsDiscoveryService ?? throw new ArgumentNullException(nameof(mvcActionsDiscoveryService));
+    }
+
+    public bool CanCurrentUserAccess(string area, string controller, string action)
+    {
+        return _httpContextAccessor.HttpContext != null &&
+               CanUserAccess(_httpContextAccessor.HttpContext.User, area, controller, action);
+    }
+
+    public bool CanUserAccess(ClaimsPrincipal user, string area, string controller, string action)
+    {
+        var currentClaimValue = $"{area}:{controller}:{action}";
+
+        var securedControllerActions =
+            _mvcActionsDiscoveryService.GetAllSecuredControllerActionsWithPolicy(ConstantPolicies.DynamicPermission);
+
+        if (securedControllerActions.SelectMany(x => x.MvcActions)
+            .All(x => !string.Equals(x.ActionId, currentClaimValue, StringComparison.Ordinal)))
+        {
+            throw new KeyNotFoundException(
+                $"The `secured` area={area}/controller={controller}/action={action} with `ConstantPolicies.DynamicPermission` policy not found. Please check you have entered the area/controller/action names correctly and also it's decorated with the correct security policy.");
+        }
+
+        if (user?.Identity is null || !user.Identity.IsAuthenticated)
+        {
+            return false;
+        }
+
+        if (user.IsInRole(ConstantRoles.Admin))
+        {
+            // Admin users have access to all of the pages.
+            return true;
+        }
+
+        return user.HasClaim(claim =>
+            string.Equals(claim.Type, ConstantPolicies.DynamicPermissionClaimType, StringComparison.Ordinal) &&
+            string.Equals(claim.Value, currentClaimValue, StringComparison.Ordinal));
+    }
+}

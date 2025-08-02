@@ -1,0 +1,6 @@
+@CoWork.Web.Api_HostAddress = http://localhost:5067
+
+GET {{CoWork.Web.Api_HostAddress}}/
+Accept: application/json
+
+###

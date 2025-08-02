@@ -1,0 +1,8 @@
+﻿namespace CoWork.Core.Domain.Identity.Dtos.Requests;
+public record EditRoleRequest
+{
+    public string Name { get; set; }
+    public string Description { get; set; }
+
+    public string[] ActionIds { set; get; }
+}

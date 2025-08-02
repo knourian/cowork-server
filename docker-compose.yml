@@ -1,0 +1,40 @@
+name: cowork-api
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver2022-container
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=${SQLSERVER_SA_PASSWORD}
+      - MSSQL_PID=Express
+    env_file:
+      - ./.env
+    ports:
+      - "14333:1433"
+    volumes:
+      - ./mssql/data:/var/opt/mssql/data
+      - ./mssql/log:/var/opt/mssql/log
+      - ./mssql/backup:/var/opt/mssql/backup
+    restart: unless-stopped
+
+  cowork-api:
+    image: cowork-api
+    depends_on:
+    - sqlserver
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - ASPNETCORE_ENVIRONMENT=Production
+        - BUILD_CONFIGURATION=Release
+    container_name: cowork-api-container
+    ports:
+      - "8051:8080"
+      - "8052:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    env_file:
+      - ./.env
+    volumes:
+      - ./src/Cowork.Web.Api/uploads:/app/uploads
+    restart: unless-stopped
