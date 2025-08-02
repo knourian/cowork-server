@@ -1,4 +1,4 @@
-name: cowork-api
+name: cowork
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest

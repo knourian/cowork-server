@@ -26,15 +26,15 @@ COPY Directory.Packages.props ./
 COPY Directory.Build.props ./
 
 # Copy individual projects for restore
-COPY ["src/Cowork.Framework/Cowork.Framework.csproj", "src/Cowork.Framework/"]
-COPY ["src/Cowork.Core.Domain/Cowork.Core.Domain.csproj", "src/Cowork.Core.Domain/"]
-COPY ["src/Cowork.Infrastructure.Persistence/Cowork.Infrastructure.Persistence.csproj", "src/Cowork.Infrastructure.Persistence/"]
-COPY ["src/Cowork.Core.Application/Cowork.Core.Application.csproj", "src/Cowork.Core.Application/"]
-COPY ["src/Cowork.Web.Api/Cowork.Web.Api.csproj", "src/Cowork.Web.Api/"]
-COPY ["tests/Cowork.Core.Application.UnitTests/Cowork.Core.Application.Tests.csproj", "tests/Cowork.Core.Application.UnitTests/"]
-COPY ["tests/Cowork.Core.Domain.UnitTests/Cowork.Core.Domain.Tests.csproj", "tests/Cowork.Core.Domain.UnitTests/"]
-COPY ["tests/Cowork.Framework.UnitTests/Cowork.Framework.Tests.csproj", "tests/Cowork.Framework.UnitTests/"]
-COPY ["tests/Cowork.Infrastructure.Tests/Cowork.Infrastructure.Tests.csproj", "tests/Cowork.Infrastructure.Tests/"]
+COPY ["src/Cowork.Framework/CoWork.Framework.csproj", "src/Cowork.Framework/"]
+COPY ["src/Cowork.Core.Domain/CoWork.Core.Domain.csproj", "src/Cowork.Core.Domain/"]
+COPY ["src/Cowork.Infrastructure.Persistence/CoWork.Infrastructure.Persistence.csproj", "src/Cowork.Infrastructure.Persistence/"]
+COPY ["src/Cowork.Core.Application/CoWork.Core.Application.csproj", "src/Cowork.Core.Application/"]
+COPY ["src/Cowork.Web.Api/CoWork.Web.Api.csproj", "src/Cowork.Web.Api/"]
+COPY ["tests/Cowork.Core.Application.UnitTests/CoWork.Core.Application.Tests.csproj", "tests/Cowork.Core.Application.UnitTests/"]
+COPY ["tests/Cowork.Core.Domain.UnitTests/CoWork.Core.Domain.Tests.csproj", "tests/Cowork.Core.Domain.UnitTests/"]
+COPY ["tests/Cowork.Framework.UnitTests/CoWork.Framework.Tests.csproj", "tests/Cowork.Framework.UnitTests/"]
+COPY ["tests/Cowork.Infrastructure.Tests/CoWork.Infrastructure.Tests.csproj", "tests/Cowork.Infrastructure.Tests/"]
 
 # Restore dependencies
 RUN dotnet restore
@@ -58,4 +58,4 @@ COPY --from=publish /app/publish .
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD curl --fail http://localhost:8080/healthz || exit 1
 
-ENTRYPOINT ["dotnet", "Cowork.Web.Api.dll"]
+ENTRYPOINT ["dotnet", "CoWork.Web.Api.dll"]

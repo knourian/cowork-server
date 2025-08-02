@@ -1,10 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.AspNetCore.Mvc.Authorization;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-
-using CoWork.Core.Application;
+﻿using CoWork.Core.Application;
 using CoWork.Core.Application.Base.Behaviors;
 using CoWork.Core.Application.Identity.Commands;
 using CoWork.Core.Domain;
@@ -13,6 +7,12 @@ using CoWork.Core.Domain.Identity.Commands;
 using CoWork.Framework;
 using CoWork.Framework.AspNetCore.Middlewares;
 using CoWork.Infrastructure.Persistence;
+
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Mvc.Authorization;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 using Serilog;
 
@@ -85,11 +85,8 @@ public static class HostingExtensions
     {
         try
         {
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+            app.UseSwagger();
+            app.UseSwaggerUI();
 
             app.UseRouting();
             app.UseCors(x =>
