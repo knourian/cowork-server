@@ -733,5 +733,9 @@ obj/
 
 
 logs/
-/.env
 mssql/
+.env
+
+wwwroot/
+!wwwroot/uploads/
+!wwwroot/uploads/.gitkeep
