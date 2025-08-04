@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
-
-using CoWork.Framework.AspNetCore.DependencyInjection;
+﻿using CoWork.Framework.AspNetCore.DependencyInjection;
 using CoWork.Framework.Notifications.Contracts;
 using CoWork.Framework.Notifications.Models;
+
+using Microsoft.Extensions.Logging;
 
 namespace CoWork.Infrastructure.Persistence.Notifications.Services;
 public class InAppNotificationSender : IInAppNotificationSender, IScopedLifetime
@@ -14,18 +14,15 @@ public class InAppNotificationSender : IInAppNotificationSender, IScopedLifetime
         _logger = logger;
     }
 
-    public Task SendAsync(NotificationBase notification)
+    public Task SendAsync(InAppNotificationModel notification)
     {
-        if (notification is not InAppNotificationModel inAppNotification)
-            throw new ArgumentException("Invalid notification type.", nameof(notification));
-
         try
         {
-            _logger.LogInformation("In-app notification stored for {Recipient}", inAppNotification.Recipient);
+            _logger.LogInformation("In-app notification stored for {Recipient}", notification.Recipient);
         }
         catch (Exception ex)
         {
-            _logger.LogException($"Failed to store in-app notification for {inAppNotification.Recipient}", ex);
+            _logger.LogException($"Failed to store in-app notification for {notification.Recipient}", ex);
             throw;
         }
 

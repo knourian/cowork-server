@@ -3,5 +3,5 @@
 namespace CoWork.Framework.Notifications.Contracts;
 public interface IEmailNotificationSender
 {
-    Task SendAsync(NotificationBase notification);
+    Task SendAsync(EmailNotificationModel notification);
 }

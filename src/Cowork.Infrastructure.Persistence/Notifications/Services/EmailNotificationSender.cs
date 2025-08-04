@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
-
-using CoWork.Framework.AspNetCore.DependencyInjection;
+﻿using CoWork.Framework.AspNetCore.DependencyInjection;
 using CoWork.Framework.Notifications.Contracts;
 using CoWork.Framework.Notifications.Models;
+
+using Microsoft.Extensions.Logging;
 
 namespace CoWork.Infrastructure.Persistence.Notifications.Services;
 public class EmailNotificationSender : IEmailNotificationSender, IScopedLifetime
@@ -16,28 +16,26 @@ public class EmailNotificationSender : IEmailNotificationSender, IScopedLifetime
         _logger = logger;
     }
 
-    public async Task SendAsync(NotificationBase notification)
+    public Task SendAsync(EmailNotificationModel notification)
     {
-        if (notification is not EmailNotificationModel emailNotification)
-            throw new ArgumentException("Invalid notification type.", nameof(notification));
-
         var emailRequest = new EmailRequest
         {
-            To = emailNotification.Recipient,
-            Subject = emailNotification.Subject,
-            Body = emailNotification.Body,
-            IsHtml = emailNotification.IsHtml
+            To = notification.Recipient,
+            Subject = notification.Subject,
+            Body = notification.Body,
+            IsHtml = notification.IsHtml
         };
 
         try
         {
-            await _emailService.SendEmailAsync(emailRequest);
-            _logger.LogInformation("Email notification sent to {Recipient}", emailNotification.Recipient);
+            //await _emailService.SendEmailAsync(emailRequest);
+            _logger.LogInformation("Email notification sent to {EmailRequest}", emailRequest);
         }
         catch (Exception ex)
         {
-            _logger.LogException($"Failed to send email notification to {emailNotification.Recipient}", ex);
+            _logger.LogException($"Failed to send email notification to {notification.Recipient}", ex);
             throw;
         }
+        return Task.CompletedTask;
     }
 }

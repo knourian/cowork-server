@@ -3,5 +3,5 @@
 namespace CoWork.Framework.Notifications.Contracts;
 public interface IInAppNotificationSender
 {
-    Task SendAsync(NotificationBase notification);
+    Task SendAsync(InAppNotificationModel notification);
 }
