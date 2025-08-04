@@ -3,6 +3,7 @@ using CoWork.Core.Domain.Identity.Dtos;
 using CoWork.Core.Domain.Identity.Dtos.Requests;
 using CoWork.Core.Domain.Identity.Dtos.Responses;
 using CoWork.Core.Domain.Identity.Queries;
+using CoWork.Core.Domain.Identity.Validators;
 using CoWork.Framework.Web;
 
 using Microsoft.AspNetCore.Authorization;
@@ -33,6 +34,16 @@ public class AccountController : BaseController
     public async Task<BoolResponse> Register([FromForm] RegisterRequest model, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(model);
+        var validator = new UserRegisterValidator();
+
+        var validationResult = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!validationResult.IsValid)
+        {
+            return BoolResponse.Error(ErrorCode.ValidationError, validationResult.Errors.ToErrorModel());
+        }
+
+
         var command = new RegisterUserCommand
         {
             Mobile = model.Mobile,
@@ -45,6 +56,7 @@ public class AccountController : BaseController
             File = model.File
         };
         var result = await Mediator.Send(command, cancellationToken);
+
         return result;
     }
 
@@ -54,6 +66,15 @@ public class AccountController : BaseController
     public async Task<Response<OtpResponse>> Otp(OtpRequest model, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(model);
+
+        var validator = new OtpRequestValidator();
+
+        var validationResult = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!validationResult.IsValid)
+        {
+            return Response<OtpResponse>.Error(ErrorCode.ValidationError, validationResult.Errors.ToErrorModel());
+        }
 
         var command = new OtpCommand { Mobile = model.Mobile, Email = model.Email };
 
