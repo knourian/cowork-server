@@ -30,7 +30,7 @@ public class AccountController : BaseController
 
     [AllowAnonymous]
     [HttpPost("register")]
-    public async Task<BoolResponse> Register(RegisterRequest model, CancellationToken cancellationToken)
+    public async Task<BoolResponse> Register([FromForm] RegisterRequest model, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(model);
         var command = new RegisterUserCommand
