@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.FileProviders;
 
 using Serilog;
 
@@ -115,6 +116,12 @@ public static class HostingExtensions
                     [HealthStatus.Degraded] = StatusCodes.Status302Found,
                     [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable
                 },
+            });
+
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads")),
+                RequestPath = "/uploads"
             });
 
             app.Map("/",

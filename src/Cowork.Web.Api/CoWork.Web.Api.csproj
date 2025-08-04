@@ -34,7 +34,13 @@
 	<ItemGroup>
 		<Folder Include="logs/" />
 		<Folder Include="logs\" />
-		<Folder Include="uploads\" />
+		<Folder Include="wwwroot\uploads\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\uploads\.gitkeep">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 
 </Project>
