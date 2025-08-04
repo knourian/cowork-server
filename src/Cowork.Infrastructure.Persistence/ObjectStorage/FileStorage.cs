@@ -7,6 +7,8 @@ using Microsoft.Extensions.Options;
 
 using MimeTypes;
 
+using static CoWork.Framework.Helpers.PathHelper;
+
 namespace CoWork.Infrastructure.Persistence.ObjectStorage;
 public class FileStorage : IFileStorage
 {
@@ -28,7 +30,7 @@ public class FileStorage : IFileStorage
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, path);
 
         try
@@ -52,7 +54,7 @@ public class FileStorage : IFileStorage
         await Task.CompletedTask;
     }
 
-    public async Task<(FileMetadata, MemoryStream)> DownloadFileAsync(string path, int? version = null)
+    public async Task<(FileMetadata, MemoryStream)> DownloadFileAsync(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
             throw new ArgumentException("File path cannot be null or empty.", nameof(path));
@@ -60,7 +62,7 @@ public class FileStorage : IFileStorage
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, path);
 
         try
@@ -100,7 +102,7 @@ public class FileStorage : IFileStorage
         }
     }
 
-    public async Task<FileBatchResult> DownloadFilesAsync(IEnumerable<string> paths, int? version = null)
+    public async Task<FileBatchResult> DownloadFilesAsync(IEnumerable<string> paths)
     {
         var result = new FileBatchResult
         {
@@ -121,7 +123,7 @@ public class FileStorage : IFileStorage
         {
             try
             {
-                var (metadata, memoryStream) = await DownloadFileAsync(path, version);
+                var (metadata, memoryStream) = await DownloadFileAsync(path);
                 if (metadata != null && memoryStream != null)
                 {
                     result.Metadata.Add(metadata);
@@ -152,7 +154,7 @@ public class FileStorage : IFileStorage
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, path);
 
         try
@@ -195,7 +197,7 @@ public class FileStorage : IFileStorage
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullSourcePath = Path.Combine(basePath, path);
         var fullNewPath = Path.Combine(basePath, newPath);
 
@@ -242,7 +244,9 @@ public class FileStorage : IFileStorage
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
+
+
         var fullPath = Path.Combine(basePath, request.Path);
 
         // Ensure directory exists
@@ -258,12 +262,14 @@ public class FileStorage : IFileStorage
             }
 
             var fileInfo = new FileInfo(fullPath);
+            var uploadsIndex = fullPath.IndexOf("uploads\\", StringComparison.OrdinalIgnoreCase);
+            var relativePath = uploadsIndex >= 0 ? fullPath.Substring(uploadsIndex) : fileInfo.Name;
             var metadata = new FileMetadata
             {
                 Name = request.FileName ?? fileInfo.Name,
                 Extension = fileInfo.Extension,
                 ContentType = MimeTypeMap.GetMimeType(fileInfo.Extension) ?? "application/octet-stream",
-                Src = fullPath,
+                Src = relativePath,
                 Size = fileInfo.Length,
                 Created = fileInfo.CreationTimeUtc,
                 LastModified = fileInfo.LastWriteTimeUtc

@@ -7,6 +7,9 @@ using Microsoft.Extensions.Options;
 
 using MimeTypes;
 
+using static CoWork.Framework.Helpers.PathHelper;
+
+
 namespace CoWork.Infrastructure.Persistence.ObjectStorage;
 public class DirectoryManager : IDirectoryManager
 {
@@ -29,7 +32,7 @@ public class DirectoryManager : IDirectoryManager
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
         // Combine base path and requested path
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, path);
 
         try
@@ -61,7 +64,7 @@ public class DirectoryManager : IDirectoryManager
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, path);
 
         try
@@ -93,7 +96,7 @@ public class DirectoryManager : IDirectoryManager
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullPath = Path.Combine(basePath, directoryPath);
 
         var filesMetadata = new List<FileMetadata>();
@@ -142,7 +145,7 @@ public class DirectoryManager : IDirectoryManager
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullSourcePath = Path.Combine(basePath, sourcePath);
         var fullDestinationPath = Path.Combine(basePath, destinationPath);
 
@@ -182,7 +185,7 @@ public class DirectoryManager : IDirectoryManager
         if (!_siteSettings.UseLocalFileStorage)
             throw new InvalidOperationException("Local file storage is not enabled in configuration.");
 
-        var basePath = _siteSettings.LocalStorageBasePath;
+        var basePath = NormalizeBasePath(_siteSettings.LocalStorageBasePath);
         var fullSourcePath = Path.Combine(basePath, path);
         var fullNewPath = Path.Combine(basePath, newPath);
 
