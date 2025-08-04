@@ -1,4 +1,5 @@
 ﻿namespace CoWork.Core.Domain.Identity.Dtos.Responses;
-public class OtpResponse
+public record OtpResponse
 {
+    public DateTime ValidUntil { get; set; }
 }
