@@ -159,7 +159,7 @@ public class AccountController : BaseController
         ArgumentNullException.ThrowIfNull(model);
         var command = new UploadUserAvatarCommand
         {
-            UserId = UserInfo.UserId,
+            UserId = UserInfo.UserId.Value,
             Avatar = model.Avatar
         };
         var result = await Mediator.Send(command, cancellationToken);

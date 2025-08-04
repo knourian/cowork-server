@@ -11,12 +11,10 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
 {
     private readonly IApplicationUserManager _userManager;
     private readonly IFileStorage _fileStorage;
-    private readonly IDirectoryManager _directoryManager;
-    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage, IDirectoryManager directoryManager) : base(unitOfWork)
+    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage) : base(unitOfWork)
     {
         _userManager = userManager;
         _fileStorage = fileStorage;
-        _directoryManager = directoryManager;
     }
 
     public override async Task<BoolResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -35,6 +33,14 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
 
         if (request.File != null)
         {
+
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" };
+            var fileExtension = Path.GetExtension(request.File.FileName).ToLowerInvariant();
+            if (!allowedExtensions.Contains(fileExtension))
+            {
+                return BoolResponse.Error(ErrorCode.BadRequest, message: "Unsupported image file extension");
+            }
+
             var fileStream = request.File.OpenReadStream();
             var fileName = $"{Guid.NewGuid()}_{request.File.FileName}";
             var fileUploadRequest = new FileUploadRequest
