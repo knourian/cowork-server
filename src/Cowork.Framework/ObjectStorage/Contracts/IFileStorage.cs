@@ -24,17 +24,15 @@ public interface IFileStorage
     /// Downloads a single file from the storage system.
     /// </summary>
     /// <param name="path">The path of the file to download.</param>
-    /// <param name="version">The version of the file to download (optional).</param>
     /// <returns>A task representing the asynchronous operation, with a result of the file's metadata and its content as a memory stream.</returns>
-    Task<(FileMetadata, MemoryStream)> DownloadFileAsync(string path, int? version = null);
+    Task<(FileMetadata, MemoryStream)> DownloadFileAsync(string path);
 
     /// <summary>
     /// Downloads multiple files in a batch from the storage system.
     /// </summary>
     /// <param name="paths">The collection of file paths to download.</param>
-    /// <param name="version">The version of the files to download (optional).</param>
     /// <returns>A task representing the asynchronous operation, with a result of the batch download result.</returns>
-    Task<FileBatchResult> DownloadFilesAsync(IEnumerable<string> paths, int? version = null);
+    Task<FileBatchResult> DownloadFilesAsync(IEnumerable<string> paths);
 
     /// <summary>
     /// Deletes a file from the storage system.
