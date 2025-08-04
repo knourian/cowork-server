@@ -3,14 +3,20 @@ using CoWork.Core.Domain.Base.Contracts;
 using CoWork.Core.Domain.Identity.Commands;
 using CoWork.Core.Domain.Identity.Contracts;
 using CoWork.Core.Domain.Identity.Entities.Users;
+using CoWork.Framework.ObjectStorage.Contracts;
+using CoWork.Framework.ObjectStorage.Models;
 
 namespace CoWork.Core.Application.Identity.Commands;
 public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, BoolResponse>
 {
     private readonly IApplicationUserManager _userManager;
-    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager) : base(unitOfWork)
+    private readonly IFileStorage _fileStorage;
+    private readonly IDirectoryManager _directoryManager;
+    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage, IDirectoryManager directoryManager) : base(unitOfWork)
     {
         _userManager = userManager;
+        _fileStorage = fileStorage;
+        _directoryManager = directoryManager;
     }
 
     public override async Task<BoolResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -26,6 +32,22 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
             NationalCode = request.NationalCode,
             IsActive = false,
         };
+
+        if (request.File != null)
+        {
+            var fileStream = request.File.OpenReadStream();
+            var fileName = $"{Guid.NewGuid()}_{request.File.FileName}";
+            var fileUploadRequest = new FileUploadRequest
+            {
+                FileName = fileName,
+                FileStream = fileStream,
+                ContentType = MimeTypes.MimeTypeMap.GetMimeType(fileName),
+                Path = Path.Combine("avatars", fileName),
+            };
+            var fileUrl = await _fileStorage.UploadFileAsync(fileUploadRequest);
+            user.NationalCardUrl = fileUrl.Src;
+        }
+
 
         var identityResult = await _userManager.CreateAsync(user, request.Password);
 
