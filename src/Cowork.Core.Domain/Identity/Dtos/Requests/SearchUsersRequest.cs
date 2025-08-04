@@ -2,7 +2,7 @@
 
 namespace CoWork.Core.Domain.Identity.Dtos.Requests;
 
-public record SearchUsersRequestDto : BasicPagedFilter
+public record SearchUsersRequest : BasicPagedFilter
 {
     public string TextToFind { set; get; }
     public bool IsPartOfEmail { set; get; }

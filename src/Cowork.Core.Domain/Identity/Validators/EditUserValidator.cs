@@ -3,7 +3,7 @@
 using CoWork.Core.Domain.Identity.Dtos.Requests;
 
 namespace CoWork.Core.Domain.Identity.Validators;
-public class EditUserValidator : AbstractValidator<EditUserRequestDto>
+public class EditUserValidator : AbstractValidator<EditUserRequest>
 {
     public EditUserValidator()
     {

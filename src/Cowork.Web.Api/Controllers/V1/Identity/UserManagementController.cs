@@ -19,7 +19,7 @@ namespace CoWork.Web.Api.Controllers.V1.Identity;
 public class UserManagementController : BaseController
 {
     [HttpGet]
-    public async Task<Response<UserRoleListDto>> GetUserListAsync([FromQuery] UserListRequestDto model, CancellationToken cancellationToken)
+    public async Task<Response<UserRoleListDto>> GetUserListAsync([FromQuery] UserListRequest model, CancellationToken cancellationToken)
     {
         var query = new GetUsersPagedListQuery(model.PageNumber, model.PageSize, model.SortField, model.SortOrder);
 
@@ -39,7 +39,7 @@ public class UserManagementController : BaseController
     }
 
     [HttpGet("search")]
-    public async Task<Response<UserRoleListDto>> GetFiltedUserListAsync([FromQuery] SearchUsersRequestDto model, CancellationToken cancellationToken)
+    public async Task<Response<UserRoleListDto>> GetFiltedUserListAsync([FromQuery] SearchUsersRequest model, CancellationToken cancellationToken)
     {
         if (model.IsNull())
         {
@@ -68,7 +68,7 @@ public class UserManagementController : BaseController
     }
 
     [HttpPost]
-    public async Task<Response<bool>> CreateUser([FromBody] CreateUserRequestDto model, CancellationToken cancellationToken)
+    public async Task<Response<bool>> CreateUser([FromBody] CreateUserRequest model, CancellationToken cancellationToken)
     {
         var validator = new CreateUserValidator();
 
@@ -87,7 +87,7 @@ public class UserManagementController : BaseController
     }
 
     [HttpPut("{userId}")]
-    public async Task<Response<bool>> EditUser([FromRoute] long userId, [FromBody] EditUserRequestDto model, CancellationToken cancellationToken)
+    public async Task<Response<bool>> EditUser([FromRoute] long userId, [FromBody] EditUserRequest model, CancellationToken cancellationToken)
     {
         var validator = new EditUserValidator();
 
@@ -123,7 +123,7 @@ public class UserManagementController : BaseController
     }
 
     [HttpPatch("{userId}/password")]
-    public async Task<Response<bool>> ChangeUserPasswordAsync([FromRoute] long userId, [FromBody] ChangeUserPasswordDto model, CancellationToken cancellationToken)
+    public async Task<Response<bool>> ChangeUserPasswordAsync([FromRoute] long userId, [FromBody] ChangeUserPasswordRequest model, CancellationToken cancellationToken)
     {
         var query = new ChangeUserPasswordCommand(model.NewPassword, model.ConfirmPassword, userId);
 

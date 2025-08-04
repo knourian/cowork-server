@@ -1,5 +1,5 @@
 ﻿namespace CoWork.Core.Domain.Identity.Dtos.Requests;
-public class ChangeUserRolesRequest
+public record ChangeUserRolesRequest
 {
     public long[] RoleIds { get; set; }
 }

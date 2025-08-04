@@ -3,7 +3,7 @@
 using CoWork.Core.Domain.Identity.Dtos.Requests;
 
 namespace CoWork.Core.Domain.Identity.Validators;
-public class CreateUserValidator : AbstractValidator<CreateUserRequestDto>
+public class CreateUserValidator : AbstractValidator<CreateUserRequest>
 {
     public CreateUserValidator()
     {

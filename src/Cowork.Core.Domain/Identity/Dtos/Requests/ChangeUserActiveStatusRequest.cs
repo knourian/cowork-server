@@ -1,6 +1,6 @@
 ﻿namespace CoWork.Core.Domain.Identity.Dtos.Requests;
 
-public class ChangeUserActiveStatusRequest
+public record ChangeUserActiveStatusRequest
 {
     public bool IsActive { get; set; }
 }

@@ -95,7 +95,7 @@ public class AccountController : BaseController
 
     [AllowAnonymous]
     [HttpPost("refresh-token")]
-    public async Task<Response<UserLoginResponseDto>> RefreshToken(RefreshTokenDto model, CancellationToken cancellationToken)
+    public async Task<Response<UserLoginResponseDto>> RefreshToken(RefreshTokenRequest model, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(model);
 

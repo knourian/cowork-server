@@ -1,5 +1,5 @@
 ﻿namespace CoWork.Core.Domain.Identity.Dtos.Requests;
-public record EditUserRequestDto
+public record EditUserRequest
 {
     public string FirstName { get; set; }
     public string LastName { get; set; }

@@ -16,7 +16,7 @@ public class GetFilteredUsersPagedListQueryHandler : QueryHandler<GetFilteredUse
 
     public override async Task<Response<UserRoleListDto>> Handle(GetFilteredUsersPagedListQuery request, CancellationToken cancellationToken)
     {
-        var model = new SearchUsersRequestDto
+        var model = new SearchUsersRequest
         {
             HasEmailConfirmed = request.HasEmailConfirmed,
             IsPartOfEmail = request.IsPartOfEmail,

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 
 namespace CoWork.Core.Domain.Identity.Dtos.Requests;
-public class RegisterRequest
+public record RegisterRequest
 {
     public string Mobile { get; set; }
     public string Email { get; set; }

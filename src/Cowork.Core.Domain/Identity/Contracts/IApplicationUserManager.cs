@@ -1122,7 +1122,7 @@ public interface IApplicationUserManager : IDisposable
         string sortByField, SortOrder sortOrder,
         bool showAllUsers);
 
-    Task<UserRoleListDto> GetPagedUsersListAsync(SearchUsersRequestDto model);
+    Task<UserRoleListDto> GetPagedUsersListAsync(SearchUsersRequest model);
 
     Task<User> FindByIdIncludeUserRolesAsync(long userId);
 

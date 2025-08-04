@@ -226,7 +226,7 @@ public class ApplicationUserManager :
         return user?.PhoneNumber != null;
     }
 
-    public async Task<UserRoleListDto> GetPagedUsersListAsync(SearchUsersRequestDto model)
+    public async Task<UserRoleListDto> GetPagedUsersListAsync(SearchUsersRequest model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
