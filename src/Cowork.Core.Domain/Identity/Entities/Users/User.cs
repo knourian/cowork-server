@@ -40,6 +40,7 @@ public class User : IdentityUser<long>, IEntity
     public virtual ICollection<UserLogin> Logins { get; set; }
     public virtual ICollection<UserClaim> Claims { get; set; }
     public virtual ICollection<UserToken> UserTokens { get; set; }
+    public virtual ICollection<UserOtpCode> UserOtpCodes { get; set; }
 
     private readonly List<IDomainEvent> _domainEvents = new();
 

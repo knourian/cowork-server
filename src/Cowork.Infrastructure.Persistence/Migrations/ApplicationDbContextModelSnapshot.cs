@@ -233,6 +233,38 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.ToTable("UserLogin", "Identity");
                 });
 
+            modelBuilder.Entity("CoWork.Core.Domain.Identity.Entities.Users.UserOtpCode", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Recipient")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<long?>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("ValidUntil")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserOtpCode", "Identity");
+                });
+
             modelBuilder.Entity("CoWork.Core.Domain.Identity.Entities.Users.UserRole", b =>
                 {
                     b.Property<long>("UserId")
@@ -412,6 +444,16 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CoWork.Core.Domain.Identity.Entities.Users.UserOtpCode", b =>
+                {
+                    b.HasOne("CoWork.Core.Domain.Identity.Entities.Users.User", "User")
+                        .WithMany("UserOtpCodes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CoWork.Core.Domain.Identity.Entities.Users.UserRole", b =>
                 {
                     b.HasOne("CoWork.Core.Domain.Identity.Entities.Roles.Role", "Role")
@@ -456,6 +498,8 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.Navigation("Logins");
 
                     b.Navigation("Roles");
+
+                    b.Navigation("UserOtpCodes");
 
                     b.Navigation("UserTokens");
                 });
