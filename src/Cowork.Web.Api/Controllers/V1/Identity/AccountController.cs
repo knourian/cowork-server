@@ -88,7 +88,16 @@ public class AccountController : BaseController
     public async Task<BoolResponse> OtpConfirm(OtpConfirmRequest model, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(model);
-        var command = new OtpConfirmCommand { Mobile = model.Mobile, OtpCode = model.OtpCode };
+
+        var validator = new OtpConfirmRequestValidator();
+
+        var validationResult = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!validationResult.IsValid)
+        {
+            return BoolResponse.Error(ErrorCode.ValidationError, validationResult.Errors.ToErrorModel());
+        }
+        var command = new OtpConfirmCommand { Mobile = model.Mobile, OtpCode = model.OtpCode, Email = model.Email };
         var result = await Mediator.Send(command, cancellationToken);
         return result;
     }

@@ -20,4 +20,5 @@ public class UserOtpCode : BaseEntity<long>
     public DateTime CreatedAt { get; set; }
     public DateTime ValidUntil { get; set; }
     public virtual User User { get; set; }
+    public bool IsExpired => DateTime.UtcNow > ValidUntil;
 }
