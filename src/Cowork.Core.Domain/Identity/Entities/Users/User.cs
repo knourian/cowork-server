@@ -20,6 +20,8 @@ public class User : IdentityUser<long>, IEntity
     }
     public DateTime? DateOfBirth { get; set; }
     public string NationalCode { get; set; }
+    public string AvatarUrl { get; set; }
+    public string NationalCardUrl { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool IsDeleted { get; set; }

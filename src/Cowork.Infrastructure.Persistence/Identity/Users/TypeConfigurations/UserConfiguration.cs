@@ -23,6 +23,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.DateOfBirth).IsRequired(false);
         builder.Property(x => x.NationalCode).HasMaxLength(12).IsRequired(true);
 
+        builder.Property(x => x.AvatarUrl).HasMaxLength(150).IsRequired(false);
+        builder.Property(x => x.NationalCardUrl).HasMaxLength(150).IsRequired(false);
+
         builder.Ignore(x => x.DisplayName);
 
         builder.HasQueryFilter(x => !x.IsDeleted);
