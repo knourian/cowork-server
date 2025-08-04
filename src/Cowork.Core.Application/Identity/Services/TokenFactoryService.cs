@@ -2,15 +2,15 @@
 using System.Security.Claims;
 using System.Text;
 
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-
 using CoWork.Core.Domain.Common.Models.Settings;
 using CoWork.Core.Domain.Identity.Contracts;
 using CoWork.Core.Domain.Identity.Dtos;
 using CoWork.Core.Domain.Identity.Entities.Users;
 using CoWork.Framework.Helpers;
+
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 
 namespace CoWork.Core.Application.Identity.Services;
 
@@ -168,5 +168,15 @@ public class TokenFactoryService : ITokenFactoryService
         var tokenString = tokenHandler.WriteToken(token);
 
         return Task.FromResult((tokenString, claims.Claims));
+    }
+
+    public string GenerateOtpCode(int length = 6)
+    {
+        if (length <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(length), "Length must be greater than zero.");
+        }
+        var otpCode = "".AppendRandomCode(length);
+        return otpCode.ToString();
     }
 }

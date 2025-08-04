@@ -7,4 +7,5 @@ public interface ITokenFactoryService
 {
     Task<JwtTokensData> CreateJwtTokensAsync(User user);
     string GetRefreshTokenSerial(string refreshTokenValue);
+    string GenerateOtpCode(int length = 6);
 }
