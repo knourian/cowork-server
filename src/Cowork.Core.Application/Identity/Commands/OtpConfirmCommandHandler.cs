@@ -25,7 +25,7 @@ public class OtpConfirmCommandHandler : CommandHandler<OtpConfirmCommand, BoolRe
         if (otpCode == null)
         {
             _logger.LogWarning("OTP code not found for recipient: {Recipient}", request.Mobile ?? request.Email);
-            return BoolResponse.Error(ErrorCode.NotFound, message: "Requested User Not Found");
+            return BoolResponse.Error(ErrorCode.NotFound, message: "Requested User Info Not Found");
         }
 
         if (otpCode.IsExpired)
