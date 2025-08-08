@@ -13,15 +13,28 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
     private readonly IApplicationUserManager _userManager;
     private readonly IFileStorage _fileStorage;
     private readonly IApplicationRoleManager _roleManager;
-    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage, IApplicationRoleManager roleManager) : base(unitOfWork)
+    private readonly IUserOtpCodeCommandRepository _otpCodeRepository;
+    public RegisterUserCommandHandler(IUnitOfWork unitOfWork,
+                                      IApplicationUserManager userManager,
+                                      IFileStorage fileStorage,
+                                      IApplicationRoleManager roleManager,
+                                      IUserOtpCodeCommandRepository otpCodeRepository) : base(unitOfWork)
     {
         _userManager = userManager;
         _fileStorage = fileStorage;
         _roleManager = roleManager;
+        _otpCodeRepository = otpCodeRepository;
     }
 
     public override async Task<BoolResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
     {
+        var otpCode = await _otpCodeRepository.GetByRecipient(request.Mobile, request.Email);
+
+        if (otpCode == null || !otpCode.IsConfirmed)
+        {
+            return BoolResponse.Error(ErrorCode.BadRequest, message: "Otp Code is not confirmed");
+        }
+
         var user = new User
         {
             FirstName = request.Name,
