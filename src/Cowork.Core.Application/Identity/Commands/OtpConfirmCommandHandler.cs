@@ -40,6 +40,11 @@ public class OtpConfirmCommandHandler : CommandHandler<OtpConfirmCommand, BoolRe
             return BoolResponse.Error(ErrorCode.ValidationError, message: "Invalid OTP Code");
         }
 
+        otpCode.Confirmed();
+
+        await _otpCodeCommandRepository.UpdateAsync(otpCode);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
         return BoolResponse.Success(message: "OTP Code Confirmed Successfully");
     }
 }
