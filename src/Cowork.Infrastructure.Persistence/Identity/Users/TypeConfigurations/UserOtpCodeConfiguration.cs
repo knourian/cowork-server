@@ -19,6 +19,10 @@ public class UserOtpCodeConfiguration : IEntityTypeConfiguration<UserOtpCode>
         builder.Property(x => x.Code).HasMaxLength(6);
         builder.Property(x => x.Recipient).HasMaxLength(50);
 
+        builder.Property(x => x.CreatedAt).IsRequired();
+        builder.Property(x => x.ValidUntil).IsRequired();
+        builder.Property(x => x.IsConfirmed).IsRequired().HasDefaultValue(false);
+
         builder.HasOne(x => x.User)
             .WithMany(x => x.UserOtpCodes)
             .HasForeignKey(x => x.UserId)

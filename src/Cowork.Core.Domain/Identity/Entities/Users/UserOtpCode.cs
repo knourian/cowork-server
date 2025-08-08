@@ -19,6 +19,14 @@ public class UserOtpCode : BaseEntity<long>
     public string Code { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime ValidUntil { get; set; }
+    public bool IsConfirmed { get; set; }
+    public DateTime? ConfirmedAt { get; set; }
     public virtual User User { get; set; }
     public bool IsExpired => DateTime.UtcNow > ValidUntil;
+
+    public void Confirmed()
+    {
+        IsConfirmed = true;
+        ConfirmedAt = DateTime.UtcNow;
+    }
 }
