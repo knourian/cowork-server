@@ -12,10 +12,12 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
 {
     private readonly IApplicationUserManager _userManager;
     private readonly IFileStorage _fileStorage;
-    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage) : base(unitOfWork)
+    private readonly IApplicationRoleManager _roleManager;
+    public RegisterUserCommandHandler(IUnitOfWork unitOfWork, IApplicationUserManager userManager, IFileStorage fileStorage, IApplicationRoleManager roleManager) : base(unitOfWork)
     {
         _userManager = userManager;
         _fileStorage = fileStorage;
+        _roleManager = roleManager;
     }
 
     public override async Task<BoolResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -55,6 +57,7 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
             user.NationalCardUrl = fileUrl.Src;
         }
 
+        await _roleManager.EnsureRoleExists(ConstantRoles.User);
 
         var identityResult = await _userManager.CreateAsync(user, request.Password);
 

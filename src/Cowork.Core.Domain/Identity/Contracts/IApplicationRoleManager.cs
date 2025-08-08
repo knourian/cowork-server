@@ -1,13 +1,13 @@
 ﻿using System.Security.Claims;
 
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
-
 using CoWork.Core.Domain.Identity.Dtos;
 using CoWork.Core.Domain.Identity.Dtos.Responses;
 using CoWork.Core.Domain.Identity.Entities.Roles;
 using CoWork.Core.Domain.Identity.Entities.Users;
 using CoWork.Framework.AspNetCore.Requests;
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 
 namespace CoWork.Core.Domain.Identity.Contracts;
 
@@ -239,6 +239,7 @@ public interface IApplicationRoleManager : IDisposable
         long roleId,
         string roleClaimType,
         IList<string> selectedRoleClaimValues);
+    Task<bool> EnsureRoleExists(string role);
 
     #endregion
 }

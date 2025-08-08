@@ -1,10 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
-
-using CoWork.Core.Domain.Base.Contracts;
+﻿using CoWork.Core.Domain.Base.Contracts;
 using CoWork.Core.Domain.Identity.Contracts;
 using CoWork.Core.Domain.Identity.Dtos;
 using CoWork.Core.Domain.Identity.Dtos.Responses;
@@ -13,6 +7,12 @@ using CoWork.Core.Domain.Identity.Entities.Users;
 using CoWork.Framework.AspNetCore.DependencyInjection;
 using CoWork.Framework.AspNetCore.Requests;
 using CoWork.Infrastructure.Persistence;
+
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace CoWork.Core.Application.Identity.Services;
 
@@ -220,5 +220,22 @@ public class ApplicationRoleManager :
     private int GetCurrentUserId()
     {
         return _contextAccessor.HttpContext?.User.Identity?.GetUserId<int>() ?? 0;
+    }
+
+    public async Task<bool> EnsureRoleExists(string role)
+    {
+        if (string.IsNullOrWhiteSpace(role))
+        {
+            throw new ArgumentException("Role name cannot be null or empty.", nameof(role));
+        }
+        var roleExists = await Roles.AnyAsync(r => r.Name == role);
+        if (!roleExists)
+        {
+            var newRole = new Role(role);
+            var result = await CreateAsync(newRole);
+            return result.Succeeded;
+        }
+
+        return true;
     }
 }

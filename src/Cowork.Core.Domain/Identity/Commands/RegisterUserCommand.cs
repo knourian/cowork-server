@@ -3,7 +3,7 @@
 using Microsoft.AspNetCore.Http;
 
 namespace CoWork.Core.Domain.Identity.Commands;
-public record RegisterUserCommand : ICommand<BoolResponse>
+public record RegisterUserCommand : ITransactionalCommand<BoolResponse>
 {
     public string Mobile { get; set; }
     public string Email { get; set; }
