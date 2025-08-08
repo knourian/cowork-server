@@ -77,6 +77,7 @@ public class IdentityDbInitializer : IIdentityDbInitializer, IScopedLifetime
             if (!context.Roles.Any())
             {
                 context.Roles.Add(new Role(ConstantRoles.Admin));
+                context.Roles.Add(new Role(ConstantRoles.User));
                 context.SaveChanges();
             }
         });

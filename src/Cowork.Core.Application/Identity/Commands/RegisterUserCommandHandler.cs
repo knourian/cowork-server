@@ -2,6 +2,7 @@
 using CoWork.Core.Domain.Base.Contracts;
 using CoWork.Core.Domain.Identity.Commands;
 using CoWork.Core.Domain.Identity.Contracts;
+using CoWork.Core.Domain.Identity.Entities.Roles;
 using CoWork.Core.Domain.Identity.Entities.Users;
 using CoWork.Framework.ObjectStorage.Contracts;
 using CoWork.Framework.ObjectStorage.Models;
@@ -62,7 +63,7 @@ public class RegisterUserCommandHandler : CommandHandler<RegisterUserCommand, Bo
             return BoolResponse.Error(ErrorCode.BadRequest, identityResult.Errors.ToErrorModelList());
         }
 
-        var result = await _userManager.AddToRoleAsync(user, "user");
+        var result = await _userManager.AddToRoleAsync(user, ConstantRoles.User);
 
         if (!result.Succeeded)
         {

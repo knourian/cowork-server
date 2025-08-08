@@ -19,11 +19,11 @@ public class SmsNotificationSender : ISmsNotificationSender, IScopedLifetime
     {
         try
         {
-            _logger.LogInformation("In-app notification stored for {Recipient}", notification.Recipient);
+            _logger.LogInformation("Sms notification stored for {Recipient}", notification.Recipient);
         }
         catch (Exception ex)
         {
-            _logger.LogException($"Failed to store in-app notification for {notification.Recipient}", ex);
+            _logger.LogException($"Failed to store Sms notification for {notification.Recipient}", ex);
             throw;
         }
 
