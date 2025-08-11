@@ -1,9 +1,9 @@
-﻿using CoWork.Core.Domain.Identity.Entities.Users;
+﻿using CoWork.Core.Domain.Base.Entities;
+using CoWork.Core.Domain.Identity.Entities.Users;
 
 namespace CoWork.Core.Domain.MeetingRooms.Entities;
-public class RoomBooking
+public class RoomBooking : BaseEntity<long>
 {
-    public long Id { get; set; }
     public int RoomId { get; set; }
     public long UserId { get; set; }
     public string PersianDate { get; set; } = ""; // e.g., "1404-05-22"

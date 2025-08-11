@@ -1,7 +1,8 @@
-﻿namespace CoWork.Core.Domain.MeetingRooms.Entities;
-public class MeetingRoom
+﻿using CoWork.Core.Domain.Base.Entities;
+
+namespace CoWork.Core.Domain.MeetingRooms.Entities;
+public class MeetingRoom : BaseEntity<int>
 {
-    public int Id { get; set; }
     public string Name { get; set; } = "";
     public string Description { get; set; } = "";
     public bool IsActive { get; set; }

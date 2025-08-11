@@ -521,6 +521,9 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.Property<int>("Month")
                         .HasColumnType("int");
 
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
                     b.Property<int>("RemainingMinutes")
                         .HasColumnType("int");
 

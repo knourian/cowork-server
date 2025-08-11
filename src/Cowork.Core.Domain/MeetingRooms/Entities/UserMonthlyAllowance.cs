@@ -1,8 +1,9 @@
-﻿using CoWork.Core.Domain.Identity.Entities.Users;
+﻿using CoWork.Core.Domain.Base.Entities;
+using CoWork.Core.Domain.Identity.Entities.Users;
 
 namespace CoWork.Core.Domain.MeetingRooms.Entities;
 
-public class UserMonthlyAllowance
+public class UserMonthlyAllowance : BaseEntity<long>
 {
     public long UserId { get; set; }
     public int Month { get; set; }

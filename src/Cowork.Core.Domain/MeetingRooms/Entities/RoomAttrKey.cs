@@ -1,7 +1,8 @@
-﻿namespace CoWork.Core.Domain.MeetingRooms.Entities;
-public class RoomAttrKey
+﻿using CoWork.Core.Domain.Base.Entities;
+
+namespace CoWork.Core.Domain.MeetingRooms.Entities;
+public class RoomAttrKey : BaseEntity<int>
 {
-    public int Id { get; set; }
     public string Key { get; set; } = "";
     public string Description { get; set; } = "";
 }
