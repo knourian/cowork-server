@@ -334,6 +334,204 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.ToTable("UserTokens", "Identity");
                 });
 
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.MeetingRoom", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("BasePricePerHour")
+                        .HasColumnType("decimal(12,0)");
+
+                    b.Property<TimeSpan>("DailyEndTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan>("DailyStartTime")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MaxBookingDurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MeetingRooms", "CoWork");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomAttrKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RoomAttrKeys", "CoWork");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomAttrValue", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AttrKeyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttrKeyId");
+
+                    b.HasIndex("RoomId");
+
+                    b.ToTable("RoomAttrValues", "CoWork");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomBooking", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("BasePricePerHourAtBooking")
+                        .HasColumnType("decimal(12,0)");
+
+                    b.Property<int>("BillableMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<DateOnly>("GeorgianDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PersianDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int>("ReservedAllowanceMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalAmountRial")
+                        .HasColumnType("decimal(12,0)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoomId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RoomBookings", "CoWork");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Order")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoomId");
+
+                    b.ToTable("RoomImages", "CoWork");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.UserMonthlyAllowance", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RemainingMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedMinutes")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "Year", "Month");
+
+                    b.ToTable("UserMonthlyAllowances", "CoWork");
+                });
+
             modelBuilder.Entity("CoWork.Core.Domain.Notifications.Entities.EmailNotification", b =>
                 {
                     b.Property<Guid>("Id")
@@ -492,6 +690,66 @@ namespace CoWork.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomAttrValue", b =>
+                {
+                    b.HasOne("CoWork.Core.Domain.MeetingRooms.Entities.RoomAttrKey", "AttrKey")
+                        .WithMany()
+                        .HasForeignKey("AttrKeyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CoWork.Core.Domain.MeetingRooms.Entities.MeetingRoom", "Room")
+                        .WithMany("Attributes")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AttrKey");
+
+                    b.Navigation("Room");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomBooking", b =>
+                {
+                    b.HasOne("CoWork.Core.Domain.MeetingRooms.Entities.MeetingRoom", "Room")
+                        .WithMany()
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CoWork.Core.Domain.Identity.Entities.Users.User", "OwnerUser")
+                        .WithMany("RoomBookings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OwnerUser");
+
+                    b.Navigation("Room");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.RoomImage", b =>
+                {
+                    b.HasOne("CoWork.Core.Domain.MeetingRooms.Entities.MeetingRoom", "Room")
+                        .WithMany("Images")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Room");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.UserMonthlyAllowance", b =>
+                {
+                    b.HasOne("CoWork.Core.Domain.Identity.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CoWork.Core.Domain.Identity.Entities.Roles.Role", b =>
                 {
                     b.Navigation("Claims");
@@ -507,9 +765,18 @@ namespace CoWork.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Roles");
 
+                    b.Navigation("RoomBookings");
+
                     b.Navigation("UserOtpCodes");
 
                     b.Navigation("UserTokens");
+                });
+
+            modelBuilder.Entity("CoWork.Core.Domain.MeetingRooms.Entities.MeetingRoom", b =>
+                {
+                    b.Navigation("Attributes");
+
+                    b.Navigation("Images");
                 });
 #pragma warning restore 612, 618
         }

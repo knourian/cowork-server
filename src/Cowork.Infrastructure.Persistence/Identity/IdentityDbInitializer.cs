@@ -2,6 +2,7 @@
 using CoWork.Core.Domain.Identity.Contracts;
 using CoWork.Core.Domain.Identity.Entities.Roles;
 using CoWork.Core.Domain.Identity.Entities.Users;
+using CoWork.Core.Domain.MeetingRooms.Entities;
 using CoWork.Framework.AspNetCore.DependencyInjection;
 
 using Microsoft.AspNetCore.Identity;
@@ -58,29 +59,144 @@ public class IdentityDbInitializer : IIdentityDbInitializer, IScopedLifetime
     /// </summary>
     public void SeedData()
     {
-        if (!_adminUserSeedOptions.Value.AdminUserSeed.NeedSeed)
+        if (_adminUserSeedOptions.Value.AdminUserSeed.NeedSeed)
         {
-            return;
-        }
 
-        _scopeFactory.RunScopedService<IIdentityDbInitializer>(identityDbSeedData =>
-        {
-            var result = identityDbSeedData.SeedDatabaseWithAdminUserAsync().GetAwaiter().GetResult();
-            if (result == IdentityResult.Failed())
+            _scopeFactory.RunScopedService<IIdentityDbInitializer>(identityDbSeedData =>
             {
-                throw new InvalidOperationException(result.DumpErrors());
-            }
-        });
+                var result = identityDbSeedData.SeedDatabaseWithAdminUserAsync().GetAwaiter().GetResult();
+                if (result == IdentityResult.Failed())
+                {
+                    throw new InvalidOperationException(result.DumpErrors());
+                }
+            });
+
+            _scopeFactory.RunScopedService<ApplicationDbContext>(context =>
+            {
+                if (!context.Roles.Any())
+                {
+                    context.Roles.Add(new Role(ConstantRoles.Admin));
+                    context.Roles.Add(new Role(ConstantRoles.User));
+                    context.SaveChanges();
+                }
+            });
+        }
 
         _scopeFactory.RunScopedService<ApplicationDbContext>(context =>
         {
-            if (!context.Roles.Any())
+            if (!context.RoomAttrKeys.Any())
             {
-                context.Roles.Add(new Role(ConstantRoles.Admin));
-                context.Roles.Add(new Role(ConstantRoles.User));
+                var projectorKey = new RoomAttrKey { Key = "Projector", Description = "Has Projector" };
+                var whiteboardKey = new RoomAttrKey { Key = "Whiteboard", Description = "Has Whiteboard" };
+                var capacityKey = new RoomAttrKey { Key = "Capacity", Description = "Room Capacity" };
+                context.RoomAttrKeys.AddRange(projectorKey, whiteboardKey, capacityKey);
+                context.SaveChanges();
+            }
+
+
+            if (!context.MeetingRooms.Any())
+            {
+                var room1 = new MeetingRoom
+                {
+                    Name = "اتاق جلسه یک",
+                    Description = "",
+                    IsActive = true,
+                    DailyStartTime = new TimeSpan(8, 0, 0),
+                    DailyEndTime = new TimeSpan(23, 59, 0),
+                    MaxBookingDurationMinutes = 120,
+                    BasePricePerHour = 165_000m
+                };
+                var room2 = new MeetingRoom
+                {
+                    Name = "اتاق جلسه دو",
+                    Description = "",
+                    IsActive = true,
+                    DailyStartTime = new TimeSpan(8, 0, 0),
+                    DailyEndTime = new TimeSpan(23, 59, 0),
+                    MaxBookingDurationMinutes = 120,
+                    BasePricePerHour = 165_000m
+                };
+                var room3 = new MeetingRoom
+                {
+                    Name = "اتاق جلسه سه",
+                    Description = "",
+                    IsActive = true,
+                    DailyStartTime = new TimeSpan(8, 0, 0),
+                    DailyEndTime = new TimeSpan(23, 59, 0),
+                    MaxBookingDurationMinutes = 120,
+                    BasePricePerHour = 165_000m
+                };
+                context.MeetingRooms.AddRange(room1, room2, room3);
+                context.SaveChanges();
+            }
+
+
+            if (!context.RoomAttrValues.Any())
+            {
+                var projectorKey = context.RoomAttrKeys.First(k => k.Key == "Projector");
+                var whiteboardKey = context.RoomAttrKeys.First(k => k.Key == "Whiteboard");
+                var capacityKey = context.RoomAttrKeys.First(k => k.Key == "Capacity");
+
+
+                var allRooms = context.MeetingRooms.ToList();
+                var attrValues = new List<RoomAttrValue>();
+
+                foreach (var roomId in allRooms.Select(x => x.Id))
+                {
+                    attrValues.Add(new RoomAttrValue
+                    {
+                        RoomId = roomId,
+                        AttrKeyId = projectorKey.Id,
+                        Value = "پروژکتور"
+                    });
+                    attrValues.Add(new RoomAttrValue
+                    {
+                        RoomId = roomId,
+                        AttrKeyId = whiteboardKey.Id,
+                        Value = "وایت برد"
+                    });
+                    attrValues.Add(new RoomAttrValue
+                    {
+                        RoomId = roomId,
+                        AttrKeyId = capacityKey.Id,
+                        Value = "4 - 6"
+                    });
+                }
+
+                context.RoomAttrValues.AddRange(attrValues);
+                context.SaveChanges();
+            }
+
+            if (!context.RoomImages.Any())
+            {
+                var allRooms = context.MeetingRooms.ToList();
+                var images = new List<RoomImage>();
+
+                foreach (var room in allRooms.Select(x => x.Id))
+                {
+                    images.Add(new RoomImage
+                    {
+                        RoomId = room,
+                        Url = "https://placehold.co/400x600/blue/white"
+                    });
+                    images.Add(new RoomImage
+                    {
+                        RoomId = room,
+                        Url = "https://placehold.co/400x600/orange/white"
+                    });
+                    images.Add(new RoomImage
+                    {
+                        RoomId = room,
+                        Url = "https://placehold.co/400x600/magenta/white"
+                    });
+                }
+
+                context.RoomImages.AddRange(images);
                 context.SaveChanges();
             }
         });
+
+
     }
 
     public async Task<IdentityResult> SeedDatabaseWithAdminUserAsync()

@@ -1,4 +1,5 @@
 ﻿using CoWork.Core.Domain.Base.Entities;
+using CoWork.Core.Domain.MeetingRooms.Entities;
 using CoWork.Framework.Events.Base;
 
 using Microsoft.AspNetCore.Identity;
@@ -41,6 +42,7 @@ public class User : IdentityUser<long>, IEntity
     public virtual ICollection<UserClaim> Claims { get; set; }
     public virtual ICollection<UserToken> UserTokens { get; set; }
     public virtual ICollection<UserOtpCode> UserOtpCodes { get; set; }
+    public virtual ICollection<RoomBooking> RoomBookings { get; set; }
 
     private readonly List<IDomainEvent> _domainEvents = new();
 
