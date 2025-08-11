@@ -36,5 +36,5 @@ services:
     env_file:
       - ./.env
     volumes:
-      - ./src/Cowork.Web.Api/uploads:/app/uploads
+      - ./src/Cowork.Web.Api/wwwroot/uploads:/app/wwwroot/uploads
     restart: unless-stopped
