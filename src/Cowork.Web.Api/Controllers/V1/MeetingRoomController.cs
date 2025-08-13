@@ -48,6 +48,11 @@ public class MeetingRoomController : BaseController
     {
         ArgumentNullException.ThrowIfNull(model);
 
+        if (!UserInfo.IsActive)
+        {
+            return BoolResponse.Error(ErrorCode.BadRequest, message: "User Is not Active");
+        }
+
         var validator = new BookMeetingRoomValidator();
 
         var validationResult = await validator.ValidateAsync(model, cancellationToken);
