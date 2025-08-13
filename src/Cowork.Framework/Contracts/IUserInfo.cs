@@ -10,4 +10,5 @@ public interface IUserInfo
     string UserIp { get; }
     string UserAgent { get; }
     string GetClaim(string claimType);
+    bool IsActive { get; }
 }

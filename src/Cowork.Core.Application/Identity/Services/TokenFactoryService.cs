@@ -132,15 +132,15 @@ public class TokenFactoryService : ITokenFactoryService
                 CryptographicHelper.CreateCryptographicallySecureGuid().ToString(), ClaimValueTypes.String),
             // Issued at
             new Claim(JwtRegisteredClaimNames.Iat,
-                DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture),
-                ClaimValueTypes.Integer64),
+                      DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture),
+                      ClaimValueTypes.Integer64),
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString(CultureInfo.InvariantCulture)),
             new Claim(JwtRegisteredClaimNames.Name, user.UserName ?? string.Empty),
             new Claim(JwtRegisteredClaimNames.GivenName, user.DisplayName),
-            // to invalidate the cookie
+            new Claim(JwtRegisteredClaimNames.GivenName, user.DisplayName),
             new Claim(ClaimTypes.SerialNumber, user.SerialNumber ?? "", ClaimValueTypes.String),
-            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(CultureInfo.InvariantCulture),
-                ClaimValueTypes.String),
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(CultureInfo.InvariantCulture),ClaimValueTypes.String),
+            new Claim("active",$"{user.IsActive}",ClaimValueTypes.Boolean)
         ]);
 
         var roles = _roleManager.FindUserRoles(user.Id);
