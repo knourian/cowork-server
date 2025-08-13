@@ -1,9 +1,9 @@
 ﻿using System.Security.Claims;
 
+using CoWork.Core.Domain.Identity.Contracts;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.JsonWebTokens;
-
-using CoWork.Core.Domain.Identity.Contracts;
 
 namespace CoWork.Core.Application.Identity.Services;
 
@@ -45,12 +45,14 @@ public class TokenValidatorService : ITokenValidatorService
         }
 
         var user = await _userManager.FindUserByIdAsync(userId);
-        if (user == null || !string.Equals(user.SerialNumber, serialNumberClaim.Value, StringComparison.Ordinal) ||
-            !user.IsActive)
+        if (user == null || !string.Equals(user.SerialNumber, serialNumberClaim.Value, StringComparison.Ordinal))
         {
-            // user has changed his/her password/roles/stat/IsActive
+            // user has changed his/her password/roles/stat
             context.Fail("This token is expired. Please login again.");
         }
+
+
+        // TODO : Check !user.IsActive
 
         if (!(context.SecurityToken is JsonWebToken accessToken) ||
             string.IsNullOrWhiteSpace(accessToken.EncodedToken) ||
