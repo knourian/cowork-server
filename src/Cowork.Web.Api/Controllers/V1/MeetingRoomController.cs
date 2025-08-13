@@ -1,5 +1,7 @@
-﻿using CoWork.Core.Domain.MeetingRooms.Dtos;
+﻿using CoWork.Core.Domain.MeetingRooms.Commands;
+using CoWork.Core.Domain.MeetingRooms.Dtos;
 using CoWork.Core.Domain.MeetingRooms.Queries;
+using CoWork.Core.Domain.MeetingRooms.Validators;
 using CoWork.Framework.Web;
 
 using Microsoft.AspNetCore.Authorization;
@@ -8,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace CoWork.Web.Api.Controllers.V1;
 
 [ApiController]
-[AllowAnonymous]
+[Authorize]
 [Route("api/v1/meeting-room")]
 public class MeetingRoomController : BaseController
 {
@@ -40,4 +42,35 @@ public class MeetingRoomController : BaseController
         var result = await Mediator.Send(query, cancellationToken);
         return result;
     }
+
+    [HttpPost("book")]
+    public async Task<BoolResponse> BookMeetingRoomAsync([FromBody] BookMeetingRoomRequest model, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        var validator = new BookMeetingRoomValidator();
+
+        var validationResult = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!validationResult.IsValid)
+        {
+            return BoolResponse.Error(ErrorCode.ValidationError, validationResult.Errors.ToErrorModel());
+        }
+
+        var command = new BookMeetingRoomCommand
+        {
+            RoomId = model.RoomId,
+            UserId = UserInfo.UserId.Value,
+            Date = model.Date,
+            StartTime = model.StartTime,
+            EndTime = model.EndTime
+        };
+        var result = await Mediator.Send(command, cancellationToken);
+        return result;
+    }
+
+
+    // Cancel Meeting Room Booking (bookingId, userId)
+    // Update Meeting Room Booking (bookingId, userId, newStartTime, newEndTime)
+    // List Meeting Room Bookings   (userId, size, pageNumber)
 }
