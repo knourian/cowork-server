@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
-using CoWork.Core.Domain.Identity.Commands;
+﻿using CoWork.Core.Domain.Identity.Commands;
 using CoWork.Core.Domain.Identity.Dtos;
 using CoWork.Core.Domain.Identity.Dtos.Requests;
 using CoWork.Core.Domain.Identity.Dtos.Responses;
@@ -9,6 +6,9 @@ using CoWork.Core.Domain.Identity.Entities.Roles;
 using CoWork.Core.Domain.Identity.Queries;
 using CoWork.Core.Domain.Identity.Validators;
 using CoWork.Framework.Web;
+
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CoWork.Web.Api.Controllers.V1.Identity;
 
@@ -39,7 +39,7 @@ public class UserManagementController : BaseController
     }
 
     [HttpGet("search")]
-    public async Task<Response<UserRoleListDto>> GetFiltedUserListAsync([FromQuery] SearchUsersRequest model, CancellationToken cancellationToken)
+    public async Task<Response<UserRoleListDto>> GetFilteredUserListAsync([FromQuery] SearchUsersRequest model, CancellationToken cancellationToken)
     {
         if (model.IsNull())
         {
