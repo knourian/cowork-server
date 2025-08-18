@@ -20,7 +20,7 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
     private readonly IRoomBookingCommandRepository _roomBookingRepository;
     private readonly IMeetingRoomCommandRepository _meetingRoomRepository;
     private readonly ILogger<BookMeetingRoomCommandHandler> _logger;
-    private readonly SiteSetting _siteSetting;
+    private readonly MeetingRoomConfig _meetingRoomConfig;
     public BookMeetingRoomCommandHandler(IUnitOfWork unitOfWork,
                                          IRoomBookingCommandRepository roomBookingRepository,
                                          ILogger<BookMeetingRoomCommandHandler> logger,
@@ -30,7 +30,7 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
         _roomBookingRepository = roomBookingRepository;
         _logger = logger;
         _meetingRoomRepository = meetingRoomRepository;
-        _siteSetting = options.CurrentValue;
+        _meetingRoomConfig = options.CurrentValue.MeetingRoomConfig;
     }
 
     public override async Task<BoolResponse> Handle(BookMeetingRoomCommand request, CancellationToken cancellationToken)
@@ -79,7 +79,7 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
 
 
             int duration = (int)(request.EndTime - request.StartTime).TotalMinutes;
-            if (totalBookedMinutesToday + duration > _siteSetting.MeetingRoomConfig.UserMaxReservedMinutesPerDay)
+            if (totalBookedMinutesToday + duration > _meetingRoomConfig.UserMaxReservedMinutesPerDay)
             {
                 return BoolResponse.Error(ErrorCode.ValidationError, message: "You have exceeded the maximum booking duration for today.");
             }
@@ -95,7 +95,8 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
                 BasePricePerHourAtBooking = meetingRoom.BasePricePerHour,
                 BillableMinutes = duration,
                 CreatedAt = DateTime.UtcNow,
-                Status = BookingStatus.Confirmed
+                Status = BookingStatus.Confirmed,
+                TotalAmountRial = duration * (meetingRoom.BasePricePerHour / 60),
             };
 
             await _roomBookingRepository.AddAsync(booking, cancellationToken);
