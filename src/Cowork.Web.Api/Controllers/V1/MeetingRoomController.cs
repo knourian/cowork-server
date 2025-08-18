@@ -121,4 +121,20 @@ public class MeetingRoomController : BaseController
         var result = await Mediator.Send(command, cancellationToken);
         return result;
     }
+
+
+    [HttpGet("bookings")]
+    public async Task<Response<List<UserRoomBookingDto>>> GetMeetingRoomBookingsAsync([FromQuery] int size = 10,
+                                                                                      [FromQuery] int pageNumber = 1,
+                                                                                      CancellationToken cancellationToken = default)
+    {
+        var query = new GetUserMeetingRoomBookingsQuery
+        {
+            UserId = UserInfo.UserId.Value,
+            Size = size,
+            PageNumber = pageNumber
+        };
+        var result = await Mediator.Send(query, cancellationToken);
+        return result;
+    }
 }

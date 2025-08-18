@@ -36,4 +36,29 @@ public class RoomBookingQueryRepository : BaseQueryRepository<RoomBooking, long>
 
         return query;
     }
+
+    public async Task<(List<UserRoomBookingDto>, int)> GetUserRoomBookingsAsync(long userId, int pageNumber, int size, CancellationToken cancellationToken)
+    {
+        var query = DbSet.AsNoTracking()
+            .Include(x => x.Room)
+            .Where(x => x.UserId == userId)
+            .OrderByDescending(x => x.GeorgianDate)
+            .ThenByDescending(x => x.StartTime);
+
+        var totalCount = await query.CountAsync(cancellationToken);
+        var result = await query
+            .Skip((pageNumber - 1) * size)
+            .Take(size).Select(x => new UserRoomBookingDto
+            {
+                Id = x.Id,
+                BookingDate = x.GeorgianDate,
+                PersianDate = x.PersianDate,
+                StartTime = x.StartTime.ToString(@"hh\:mm"),
+                EndTime = x.EndTime.ToString(@"hh\:mm"),
+                BookingStatus = x.Status,
+                RoomName = x.Room.Name
+            }).ToListAsync(cancellationToken);
+
+        return (result, totalCount);
+    }
 }
