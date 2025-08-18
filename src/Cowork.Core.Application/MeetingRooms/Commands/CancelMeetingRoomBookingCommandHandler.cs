@@ -64,6 +64,6 @@ public class CancelMeetingRoomBookingCommandHandler : CommandHandler<CancelMeeti
         await _roomBookingRepository.UpdateAsync(booking);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return BoolResponse.Success(message: "Booking cancelled successfully.");
+        return BoolResponse.Success(true, message: "Booking cancelled successfully.");
     }
 }

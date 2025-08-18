@@ -92,7 +92,33 @@ public class MeetingRoomController : BaseController
         return result;
     }
 
-    // Cancel Meeting Room Booking (bookingId, userId)
-    // Update Meeting Room Booking (bookingId, userId, newStartTime, newEndTime)
-    // List Meeting Room Bookings   (userId, size, pageNumber)
+    [HttpPost("update")]
+    public async Task<BoolResponse> UpdateMeetingRoomBookingAsync([FromBody] UpdateMeetingRoomBookingRequest model, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        var validator = new UpdateBookMeetingRoomValidator();
+
+        var validationResult = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!validationResult.IsValid)
+        {
+            return BoolResponse.Error(ErrorCode.ValidationError, validationResult.Errors.ToErrorModel());
+        }
+
+        if (!UserInfo.IsActive)
+        {
+            return BoolResponse.Error(ErrorCode.BadRequest, message: "User Is not Active");
+        }
+        var command = new UpdateMeetingRoomBookingCommand
+        {
+            RoomId = model.RoomId,
+            BookingId = model.BookingId,
+            UserId = UserInfo.UserId.Value,
+            StartTime = model.StartTime,
+            EndTime = model.EndTime
+        };
+        var result = await Mediator.Send(command, cancellationToken);
+        return result;
+    }
 }
