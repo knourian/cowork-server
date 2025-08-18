@@ -7,4 +7,6 @@ public class SiteSetting
     public ConnectionStrings ConnectionStrings { get; set; }
     public CachingConfig CachingConfig { get; set; }
     public FileStorageConfig FileStorageConfig { get; set; }
+
+    public MeetingRoomConfig MeetingRoomConfig { get; set; }
 }
