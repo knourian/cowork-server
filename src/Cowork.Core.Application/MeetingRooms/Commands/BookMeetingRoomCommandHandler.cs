@@ -2,6 +2,7 @@
 
 using CoWork.Core.Application.Base.Handlers;
 using CoWork.Core.Domain.Base.Contracts;
+using CoWork.Core.Domain.Common.Models.Settings;
 using CoWork.Core.Domain.MeetingRooms.Commands;
 using CoWork.Core.Domain.MeetingRooms.Contracts;
 using CoWork.Core.Domain.MeetingRooms.Entities;
@@ -9,6 +10,7 @@ using CoWork.Core.Domain.MeetingRooms.Entities;
 using DNTPersianUtils.Core;
 
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace CoWork.Core.Application.MeetingRooms.Commands;
 public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomCommand, BoolResponse>
@@ -18,14 +20,17 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
     private readonly IRoomBookingCommandRepository _roomBookingRepository;
     private readonly IMeetingRoomCommandRepository _meetingRoomRepository;
     private readonly ILogger<BookMeetingRoomCommandHandler> _logger;
+    private readonly SiteSetting _siteSetting;
     public BookMeetingRoomCommandHandler(IUnitOfWork unitOfWork,
                                          IRoomBookingCommandRepository roomBookingRepository,
                                          ILogger<BookMeetingRoomCommandHandler> logger,
-                                         IMeetingRoomCommandRepository meetingRoomRepository) : base(unitOfWork)
+                                         IMeetingRoomCommandRepository meetingRoomRepository,
+                                         IOptionsMonitor<SiteSetting> options) : base(unitOfWork)
     {
         _roomBookingRepository = roomBookingRepository;
         _logger = logger;
         _meetingRoomRepository = meetingRoomRepository;
+        _siteSetting = options.CurrentValue;
     }
 
     public override async Task<BoolResponse> Handle(BookMeetingRoomCommand request, CancellationToken cancellationToken)
@@ -65,6 +70,20 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
                 return BoolResponse.Error(ErrorCode.ValidationError, message: "The room is already booked for the specified time.");
             }
 
+            var today = DateOnly.FromDateTime(DateTime.UtcNow.Date);
+            var userBookingsToday = await _roomBookingRepository.FindManyAsync(x => x.UserId == request.UserId
+                                                                                && x.GeorgianDate == today
+                                                                                && x.Status != BookingStatus.Cancelled);
+
+            var totalBookedMinutesToday = userBookingsToday.Sum(x => x.BillableMinutes);
+
+
+            int duration = (int)(request.EndTime - request.StartTime).TotalMinutes;
+            if (totalBookedMinutesToday + duration > _siteSetting.MeetingRoomConfig.UserMaxReservedMinutesPerDay)
+            {
+                return BoolResponse.Error(ErrorCode.ValidationError, message: "You have exceeded the maximum booking duration for today.");
+            }
+
             var booking = new RoomBooking
             {
                 RoomId = request.RoomId,
@@ -74,7 +93,7 @@ public class BookMeetingRoomCommandHandler : CommandHandler<BookMeetingRoomComma
                 EndTime = request.EndTime,
                 PersianDate = request.Date.ToShortPersianDateString(),
                 BasePricePerHourAtBooking = meetingRoom.BasePricePerHour,
-                BillableMinutes = (int)(request.EndTime - request.StartTime).TotalMinutes,
+                BillableMinutes = duration,
                 CreatedAt = DateTime.UtcNow,
                 Status = BookingStatus.Confirmed
             };
