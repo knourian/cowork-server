@@ -5,16 +5,19 @@ using CoWork.Framework.MediatR.Contracts;
 namespace CoWork.Core.Domain.Identity.Queries;
 public record GetUsersPagedListQuery : IQuery<Response<UserRoleListDto>>
 {
-    public GetUsersPagedListQuery(int pageNumber, int pageSize, string field, SortOrder sortOrder)
+    public GetUsersPagedListQuery(int pageNumber, int pageSize, string field, SortOrder sortOrder, string search)
     {
         PageNumber = pageNumber;
         PageSize = pageSize;
-        Field = field;
+        SortField = field;
         SortOrder = sortOrder;
+        Search = search;
     }
 
     public int PageNumber { get; }
     public int PageSize { get; }
-    public string Field { get; }
+    public string SortField { get; }
     public SortOrder SortOrder { get; }
+    public string Search { get; set; }
+
 }

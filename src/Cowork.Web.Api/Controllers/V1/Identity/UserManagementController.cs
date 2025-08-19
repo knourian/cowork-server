@@ -21,7 +21,7 @@ public class UserManagementController : BaseController
     [HttpGet]
     public async Task<Response<UserRoleListDto>> GetUserListAsync([FromQuery] UserListRequest model, CancellationToken cancellationToken)
     {
-        var query = new GetUsersPagedListQuery(model.PageNumber, model.PageSize, model.SortField, model.SortOrder);
+        var query = new GetUsersPagedListQuery(model.PageNumber, model.PageSize, model.SortField, model.SortOrder, model.SearchText);
 
         var result = await Mediator.Send(query, cancellationToken);
 
@@ -32,35 +32,6 @@ public class UserManagementController : BaseController
     public async Task<Response<UserDto>> GetUserDetail([FromRoute] long userId, CancellationToken cancellationToken)
     {
         var query = new GetUserDetailQuery() { UserId = userId };
-
-        var result = await Mediator.Send(query, cancellationToken);
-
-        return result;
-    }
-
-    [HttpGet("search")]
-    public async Task<Response<UserRoleListDto>> GetFilteredUserListAsync([FromQuery] SearchUsersRequest model, CancellationToken cancellationToken)
-    {
-        if (model.IsNull())
-        {
-            return Response<UserRoleListDto>.Error(ErrorCode.BadRequest);
-        }
-
-        var query = new GetFilteredUsersPagedListQuery
-        {
-            HasEmailConfirmed = model.HasEmailConfirmed,
-            IsPartOfEmail = model.IsPartOfEmail,
-            IsPartOfLastName = model.IsPartOfLastName,
-            IsPartOfName = model.IsPartOfName,
-            IsPartOfUserName = model.IsPartOfUserName,
-            IsUserId = model.IsUserId,
-            ShowAllUsers = model.ShowAllUsers,
-            TextToFind = model.TextToFind,
-            UserIsActive = model.UserIsActive,
-            UserIsLockedOut = model.UserIsLockedOut,
-            PageNumber = model.PageNumber,
-            PageSize = model.PageSize
-        };
 
         var result = await Mediator.Send(query, cancellationToken);
 

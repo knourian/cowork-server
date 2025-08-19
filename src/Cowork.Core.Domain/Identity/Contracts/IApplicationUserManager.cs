@@ -1117,10 +1117,12 @@ public interface IApplicationUserManager : IDisposable
 
     Task<bool> HasPhoneNumberAsync(long userId);
 
-    Task<UserRoleListDto> GetPagedUsersListAsync(
-        int pageNumber, int recordsPerPage,
-        string sortByField, SortOrder sortOrder,
-        bool showAllUsers);
+    Task<UserRoleListDto> GetPagedUsersListAsync(int pageNumber,
+                                                 int recordsPerPage,
+                                                 string sortByField,
+                                                 SortOrder sortOrder,
+                                                 string search,
+                                                 bool showAllUsers);
 
     Task<UserRoleListDto> GetPagedUsersListAsync(SearchUsersRequest model);
 

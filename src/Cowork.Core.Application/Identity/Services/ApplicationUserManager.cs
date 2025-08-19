@@ -288,10 +288,7 @@ public class ApplicationUserManager :
         };
     }
 
-    public async Task<UserRoleListDto> GetPagedUsersListAsync(
-        int pageNumber, int recordsPerPage,
-        string sortByField, SortOrder sortOrder,
-        bool showAllUsers)
+    public async Task<UserRoleListDto> GetPagedUsersListAsync(int pageNumber, int recordsPerPage, string sortByField, SortOrder sortOrder, string search, bool showAllUsers)
     {
         var skipRecords = pageNumber * recordsPerPage;
         var query = _users.Include(x => x.Roles).ThenInclude(x => x.Role).AsNoTracking();
@@ -301,8 +298,24 @@ public class ApplicationUserManager :
             query = query.Where(x => x.IsActive);
         }
 
+        if (!search.IsNullOrEmpty())
+        {
+            query = query.Where(x => x.FirstName.Contains(search) || x.LastName.Contains(search) || x.PhoneNumber.Contains(search) || x.Email.Contains(search) || x.NationalCode.Contains(search));
+        }
+
         switch (sortByField)
         {
+            case "FirstName":
+                query = sortOrder == SortOrder.Descending
+                    ? query.OrderByDescending(x => x.FirstName)
+                    : query.OrderBy(x => x.FirstName);
+                break;
+            case "LastName":
+                query = sortOrder == SortOrder.Descending
+                ? query.OrderByDescending(x => x.LastName)
+                : query.OrderBy(x => x.LastName);
+                break;
+
             default:
                 query = sortOrder == SortOrder.Descending
                     ? query.OrderByDescending(x => x.Id)

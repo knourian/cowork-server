@@ -20,8 +20,9 @@ public class GetUsersPagedListQueryHandler : QueryHandler<GetUsersPagedListQuery
         var result = await _userManager.GetPagedUsersListAsync(
             request.PageNumber - 1,
             request.PageSize,
-            request.Field,
+            request.SortField,
             request.SortOrder,
+            request.Search,
             true);
 
         return Response<UserRoleListDto>.Success(result);

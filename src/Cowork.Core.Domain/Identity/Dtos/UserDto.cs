@@ -8,7 +8,9 @@ public class UserDto
     public string LastName { get; set; }
     public string UserName { get; set; }
     public string DisplayName { get; set; }
+    public string Avatar { get; set; }
     public string Email { get; set; }
+    public string NationalCode { get; set; }
 
     public string PhoneNumber { get; set; }
 
@@ -28,12 +30,14 @@ public class UserDto
             LastName = user.LastName,
             UserName = user.UserName,
             Email = user.Email,
+            Avatar = user.AvatarUrl,
             PhoneNumber = user.PhoneNumber,
             DisplayName = user.DisplayName,
             LastLoggedIn = user.LastLoggedIn,
             LockoutEnabled = user.LockoutEnabled,
             LockoutEnd = user.LockoutEnd,
             IsActive = user.IsActive,
+            NationalCode = user.NationalCode,
             Roles = user.Roles.Select(x => RoleDto.FromRole(x.Role)).ToList()
         };
     }
