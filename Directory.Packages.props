@@ -42,8 +42,8 @@
     <PackageVersion Include="Scrutor" Version="6.0.1" />
     <PackageVersion Include="ClosedXML" Version="0.104.2" />
     <!-- Notification-->
-    <PackageVersion Include="MailKit" Version="4.12.0" />
-    <PackageVersion Include="MimeKit" Version="4.12.0" />
+    <PackageVersion Include="MailKit" Version="4.16.0" />
+    <PackageVersion Include="MimeKit" Version="4.16.0" />
     <!-- Validation-->
     <PackageVersion Include="DNTPersianUtils.Core" Version="6.7.0" />
     <PackageVersion Include="FluentValidation" Version="11.11.0" />
